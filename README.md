@@ -14,7 +14,7 @@ The system uses QR codes to record employee attendance.
 - Python
 - Django
 - MySQL
-- HTML, CSS, JavaScript (if used)
+- HTML, CSS, JavaScript
 - PyCharm
 - Windows
 
@@ -27,6 +27,9 @@ The system uses QR codes to record employee attendance.
 - MySQL Database Integration
 
 ## Project Structure
+## Project Structure
+
+```text
 qr_attendance/
 │
 ├── attendance/
@@ -45,9 +48,7 @@ qr_attendance/
 │   │       ├── attendance.html
 │   │       ├── base.html
 │   │       ├── employee_activation.html
-│   │       ├── employee_home.html
-│   │       ├── employee_login.html
-│   │       └── ...
+│   │       └── employee_login.html
 │   │
 │   ├── __init__.py
 │   ├── admin.py
@@ -72,6 +73,7 @@ qr_attendance/
 ├── main.py
 ├── manage.py
 └── requirements.txt
+```
 
 ## Installation and Setup
 
