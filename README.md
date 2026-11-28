@@ -16,7 +16,6 @@ The system uses QR codes to record employee attendance.
 - MySQL
 - HTML, CSS, JavaScript
 - PyCharm
-- Windows
 
 ## Features
 - Employee Login
@@ -26,7 +25,6 @@ The system uses QR codes to record employee attendance.
 - Duplicate Attendance Validation
 - MySQL Database Integration
 
-## Project Structure
 ## Project Structure
 
 ```text
