@@ -1,0 +1,48 @@
+{% extends "attendance/base.html" %}
+{% block title %}QR Attendance{% endblock %}
+{% block head %}<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>{% endblock %}
+{% block content %}
+<div class="center-container">
+    <div class="form-box">
+        <h2>SCAN QR CODE</h2>
+        <p>Show the QR Code to Camera for Attendance</p>
+        {% csrf_token %}
+        <div id="reader" style="width:100%;"></div>
+        <br>
+        <button onclick="startScanner()">Start Camera</button>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+var csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+var scanner;
+
+function startScanner() {
+    scanner = new Html5Qrcode("reader");
+    Html5Qrcode.getCameras().then(function (devices) {
+        if (!devices || !devices.length) {
+            showPopup("No camera found on this device.", "error", "Camera error");
+            return;
+        }
+        scanner.start(devices[0].id, { fps: 10, qrbox: 250 }, function (qrText) {
+            scanner.stop();
+            fetch("{% url 'mark_attendance' %}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "X-CSRFToken": csrf
+                },
+                body: "empData=" + encodeURIComponent(qrText)
+            })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                showPopup(d.message, d.ok ? "success" : "error", d.ok ? "Attendance" : "Error");
+            });
+        }, function () {});
+    }).catch(function () {
+        showPopup("Could not open the camera. Please allow camera access.", "error", "Camera error");
+    });
+}
+</script>
+{% endblock %}

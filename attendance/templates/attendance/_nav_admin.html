@@ -1,0 +1,11 @@
+<div class="navbar">
+    <div class="logo">Admin Dashboard</div>
+    <div class="menu">
+        <a href="{% url 'admin_home' %}" {% if anav == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{% url 'employee_activation' %}" {% if anav == 'activation' %}class="active"{% endif %}>Employee Activations</a>
+        <a href="{% url 'employee_details' %}" {% if anav == 'details' %}class="active"{% endif %}>Employee Details</a>
+        <a href="{% url 'check_attendance' %}" {% if anav == 'check' %}class="active"{% endif %}>Check Attendance</a>
+        <a href="{% url 'attendance_logs' %}" {% if anav == 'logs' %}class="active"{% endif %}>Attendance Logs</a>
+        <a href="{% url 'logout' %}" class="btn">Logout</a>
+    </div>
+</div>

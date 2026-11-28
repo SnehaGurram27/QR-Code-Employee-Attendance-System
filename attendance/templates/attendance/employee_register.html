@@ -1,0 +1,48 @@
+{% extends "attendance/base.html" %}
+{% block title %}Employee Registration{% endblock %}
+{% block content %}
+<div class="center-container">
+    <div class="form-box">
+        <h2>EMPLOYEE REGISTRATION</h2>
+        <form method="post" enctype="multipart/form-data" id="register-form">
+            {% csrf_token %}
+            {% for field in form %}
+                {{ field }}
+                {% for err in field.errors %}<p class="error">{{ field.label }}: {{ err }}</p>{% endfor %}
+            {% endfor %}
+            <button type="submit">Register</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function isStrong(p) {
+    return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(p);
+}
+document.getElementById("register-form").addEventListener("submit", function (e) {
+    var email = document.getElementById("id_email").value.trim();
+    var phone = document.getElementById("id_phone").value.trim();
+    var pass  = document.getElementById("id_password").value;
+    var msg = null;
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        msg = "Please enter a valid email address.";
+    } else if (!/^[6-9]\d{9}$/.test(phone)) {
+        msg = "Please enter a valid 10-digit phone number.";
+    } else if (!isStrong(pass)) {
+        msg = "Password must be at least 8 characters and include an uppercase letter, a lowercase letter, a number and a special character.";
+    }
+
+    if (msg) {
+        e.preventDefault();
+        showPopup(msg, "error", "Invalid input");
+    }
+});
+</script>
+{% if form.errors %}
+<script>
+showPopup("{% for field in form %}{% for err in field.errors %}{{ err|escapejs }}\n{% endfor %}{% endfor %}", "error", "Please fix the following");
+</script>
+{% endif %}
+{% endblock %}

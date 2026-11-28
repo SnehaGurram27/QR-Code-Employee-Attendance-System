@@ -1,0 +1,9 @@
+<div class="navbar">
+    <div class="logo">Employee Dashboard</div>
+    <div class="menu">
+        <a href="{% url 'employee_home' %}" {% if enav == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{% url 'employee_attendance_logs' %}" {% if enav == 'logs' %}class="active"{% endif %}>Attendance Logs</a>
+        <a href="{% url 'employee_id_card' %}">Download ID Card</a>
+        <a href="{% url 'logout' %}" class="btn">Logout</a>
+    </div>
+</div>

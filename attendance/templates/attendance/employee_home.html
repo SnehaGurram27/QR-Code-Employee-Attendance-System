@@ -1,0 +1,9 @@
+{% extends "attendance/base.html" %}
+{% block title %}Employee Home{% endblock %}
+{% block navbar %}{% include "attendance/_nav_employee.html" %}{% endblock %}
+{% block content %}
+<div style="text-align:center; margin-top:100px;">
+    <h1>Welcome {{ request.session.emp_name }}</h1>
+    <p>Your attendance dashboard</p>
+</div>
+{% endblock %}

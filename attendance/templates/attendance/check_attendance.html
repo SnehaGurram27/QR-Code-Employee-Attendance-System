@@ -1,0 +1,20 @@
+{% extends "attendance/base.html" %}
+{% block title %}Check Attendance{% endblock %}
+{% block navbar %}{% include "attendance/_nav_admin.html" %}{% endblock %}
+{% block content %}
+<div style="padding:30px;">
+    <h2 style="text-align:center;">Today's Attendance ({{ today }})</h2>
+    <p style="text-align:center;">Present: <b>{{ present_count }}</b> / {{ total }} active employees</p>
+    <table border="1" width="100%" cellpadding="10">
+        <tr><th>ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Today</th></tr>
+        {% for e, present in rows %}
+        <tr>
+            <td>{{ e.emp_id }}</td><td>{{ e.name }}</td><td>{{ e.department }}</td><td>{{ e.designation }}</td>
+            <td style="color:{% if present %}green{% else %}crimson{% endif %}">{% if present %}Present{% else %}Absent{% endif %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No active employees</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

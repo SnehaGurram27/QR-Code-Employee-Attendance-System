@@ -1,0 +1,15 @@
+<div class="navbar">
+    <div class="logo">QR Attendance</div>
+    <div class="menu">
+        <a href="{% url 'home' %}" {% if nav == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{% url 'admin_login' %}" {% if nav == 'admin' %}class="active"{% endif %}>Admin</a>
+        <div class="dropdown">
+            <a href="#">Employee &#9662;</a>
+            <div class="dropdown-content">
+                <a href="{% url 'employee_login' %}">Login</a>
+                <a href="{% url 'employee_register' %}">Register</a>
+            </div>
+        </div>
+        <a href="{% url 'scan_attendance' %}" {% if nav == 'attendance' %}class="active"{% endif %}>Attendance</a>
+    </div>
+</div>

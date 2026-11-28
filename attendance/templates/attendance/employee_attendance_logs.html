@@ -1,0 +1,19 @@
+{% extends "attendance/base.html" %}
+{% block title %}My Attendance Logs{% endblock %}
+{% block navbar %}{% include "attendance/_nav_employee.html" %}{% endblock %}
+{% block content %}
+<div style="padding:30px;">
+    <h2 style="text-align:center;">My Attendance Logs</h2>
+    <table border="1" width="100%" cellpadding="10">
+        <tr><th>Present Date</th><th>Employee ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Attendance Time</th></tr>
+        {% for l in logs %}
+        <tr>
+            <td>{{ l.present_date }}</td><td>{{ l.employee_id }}</td><td>{{ l.name }}</td>
+            <td>{{ l.department }}</td><td>{{ l.designation }}</td><td>{{ l.attendance_time }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No attendance records yet</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

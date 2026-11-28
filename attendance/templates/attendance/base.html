@@ -1,0 +1,55 @@
+{% load static %}<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}QR Attendance{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'attendance/css/style.css' %}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+<!-- Custom popup (used instead of the browser alert) -->
+<div class="popup-overlay" id="popup">
+    <div class="popup-box" id="popup-box">
+        <h3 id="popup-title"></h3>
+        <p id="popup-msg"></p>
+        <button type="button" onclick="closePopup()">OK</button>
+    </div>
+</div>
+<script>
+function showPopup(message, type, title) {
+    type = type || "error";
+    document.getElementById("popup-box").className = "popup-box " + type;
+    document.getElementById("popup-title").textContent =
+        title || (type === "success" ? "Success" : "Error");
+    document.getElementById("popup-msg").textContent = message;
+    document.getElementById("popup").classList.add("show");
+}
+function closePopup() {
+    document.getElementById("popup").classList.remove("show");
+}
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closePopup();
+});
+</script>
+
+{% block navbar %}{% include "attendance/_nav_public.html" %}{% endblock %}
+
+{% if messages %}
+<div class="messages">
+    {% for m in messages %}
+        {% if 'popup' not in m.tags %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endif %}
+    {% endfor %}
+</div>
+{% for m in messages %}
+    {% if 'popup' in m.tags %}
+    <script>showPopup("{{ m|escapejs }}", "{% if 'error' in m.tags %}error{% else %}success{% endif %}");</script>
+    {% endif %}
+{% endfor %}
+{% endif %}
+
+{% block content %}{% endblock %}
+{% block scripts %}{% endblock %}
+</body>
+</html>
